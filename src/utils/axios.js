@@ -251,9 +251,11 @@ export const endpoints = {
   barterone: {
     list: '/api/v1/barterone/list',
     addResale: '/api/v1/barter/addresale',
+    excel: '/api/v1/barterone/excel',
   },
   bartertwo: {
     list: '/api/v1/bartertwo/list',
+    excel: '/api/v1/bartertwo/excel',
   },
   bartercontract: {
     list: '/api/v1/bartercontract/payments',

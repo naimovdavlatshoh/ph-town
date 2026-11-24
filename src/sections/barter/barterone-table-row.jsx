@@ -62,6 +62,8 @@ export default function BarterOneTableRow({ row, onAddResale }) {
   } = row;
 
   const isPlus = String(profit_status) === '1';
+  // Перепродажи ещё не было — ни разницы, ни плюса/минуса нет (как «Не продано» в Excel).
+  const isSold = Boolean(resale_value);
   const resaleDialog = useBoolean();
   const { enqueueSnackbar } = useSnackbar();
 
@@ -180,28 +182,41 @@ export default function BarterOneTableRow({ row, onAddResale }) {
 
         {/* Разница */}
         <TableCell align="right">
-          <Typography
-            variant="body2"
-            fontWeight={700}
-            noWrap
-            sx={{ color: isPlus ? 'success.main' : 'error.main' }}
-          >
-            {profit_amount !== '0'
-              ? `${isPlus ? '+' : '-'}${fNumber(profit_amount)}`
-              : '0'}
-          </Typography>
+          {isSold ? (
+            <Typography
+              variant="body2"
+              fontWeight={700}
+              noWrap
+              sx={{ color: isPlus ? 'success.main' : 'error.main' }}
+            >
+              {profit_amount !== '0'
+                ? `${isPlus ? '+' : '-'}${fNumber(profit_amount)}`
+                : '0'}
+            </Typography>
+          ) : (
+            <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+              —
+            </Typography>
+          )}
         </TableCell>
 
         {/* Статус */}
         <TableCell>
-          <Label variant="soft" color={isPlus ? 'success' : 'error'}>
-            <Iconify
-              icon={isPlus ? 'solar:check-circle-bold' : 'solar:close-circle-bold'}
-              width={14}
-              sx={{ mr: 0.5 }}
-            />
-            {isPlus ? 'В Плюсе' : 'В Минусе'}
-          </Label>
+          {isSold ? (
+            <Label variant="soft" color={isPlus ? 'success' : 'error'}>
+              <Iconify
+                icon={isPlus ? 'solar:check-circle-bold' : 'solar:close-circle-bold'}
+                width={14}
+                sx={{ mr: 0.5 }}
+              />
+              {isPlus ? 'В Плюсе' : 'В Минусе'}
+            </Label>
+          ) : (
+            <Label variant="soft" color="default">
+              <Iconify icon="solar:clock-circle-bold" width={14} sx={{ mr: 0.5 }} />
+              Не продано
+            </Label>
+          )}
         </TableCell>
 
         {/* Создано */}
