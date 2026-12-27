@@ -10,6 +10,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
+import { useAuthContext } from 'src/auth/hooks';
 import { useGetApartmentImages } from 'src/api/apartment';
 
 import UploadImage from 'src/components/upload/uploadImage';
@@ -33,6 +34,9 @@ export default function RoomImagesDialog({
   const { images, upload, remove, imagesLoading } = useGetApartmentImages(roomId);
 
   const { enqueueSnackbar } = useSnackbar();
+  const { user } = useAuthContext();
+
+  const canManage = ['1', '2'].includes(`${user?.role}`);
 
   const [files, setFiles] = useState([]);
   const [uploadLoading, setUploadLoading] = useState(false);
@@ -89,7 +93,12 @@ export default function RoomImagesDialog({
           />
         )}
 
-        <UploadImage files={images} onDrop={handleDrop} onRemove={handleRemoveFile} />
+        <UploadImage
+          disabled={!canManage}
+          files={images}
+          onDrop={handleDrop}
+          onRemove={canManage ? handleRemoveFile : undefined}
+        />
         {imagesLoading && (
           <LoadingScreen
             sx={{

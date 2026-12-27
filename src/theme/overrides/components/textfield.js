@@ -67,6 +67,8 @@ export function textField(theme) {
         },
         input: {
           ...font.value,
+          // Меньше 16px — iPad сам увеличивает страницу при касании поля.
+          '@media (pointer: coarse)': { fontSize: 16 },
           '&::placeholder': {
             opacity: 1,
             color: color.placeholder,

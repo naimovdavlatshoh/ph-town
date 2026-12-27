@@ -13,6 +13,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { fDateTime } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
+import { useAuthContext } from 'src/auth/hooks';
+
 import Image from 'src/components/image';
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -22,6 +24,7 @@ import { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
 export default function ApartmentItem({ tour, onView, onEdit, onDelete, apartment }) {
+  const { user } = useAuthContext();
   const popover = usePopover();
 
   const layerModal = useBoolean();
@@ -139,7 +142,7 @@ export default function ApartmentItem({ tour, onView, onEdit, onDelete, apartmen
           {stock_status === '2' && 'Бронирована'}
           {stock_status === '3' && 'Продана'}
         </Label>
-        {stock_status === '1' && (
+        {stock_status === '1' && ['1', '2', '3'].includes(`${user?.role}`) && (
           <Button
             variant="soft"
             color="warning"

@@ -44,6 +44,8 @@ export function dataGrid(theme) {
         // Row, Cell
         cell: {
           borderBottom: `1px dashed`,
+          paddingTop: theme.spacing(1),
+          paddingBottom: theme.spacing(1),
           '&--editing': {
             boxShadow: 'none !important',
             backgroundColor: `${alpha(theme.palette.primary.main, 0.08)} !important`,

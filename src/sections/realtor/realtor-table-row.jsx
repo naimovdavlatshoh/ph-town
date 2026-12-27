@@ -19,15 +19,13 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { useGetKassaBankExpenditure } from 'src/api/payments';
+import { useAuthContext } from 'src/auth/hooks';
 
 import Iconify from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import FormProvider from 'src/components/hook-form/form-provider';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-import InvoiceInfoDialog from './invoice-info-dialog';
 
 // ----------------------------------------------------------------------
 
@@ -73,6 +71,7 @@ export default function RealtorTableRow({
   const [openComment, setOpenComment] = useState(false);
 
   const { enqueueSnackbar } = useSnackbar();
+  const { user } = useAuthContext();
 
   const handleTooltipClose = () => {
     setOpenComment(false);
@@ -85,9 +84,6 @@ export default function RealtorTableRow({
 
   const confirm = useBoolean();
   const confirmDelete = useBoolean();
-  const view = useBoolean();
-
-  const { kassBankExpedniture, kassBankExpednitureLoading } = useGetKassaBankExpenditure();
 
   const popover = usePopover();
 
@@ -125,22 +121,16 @@ export default function RealtorTableRow({
         </TableCell>
 
         <TableCell align="right" sx={{ px: 1 }}>
-          <Stack direction="row" gap={1}>
-            <IconButton sx={{ color: 'error.main' }} color="default" onClick={handleDelete}>
-              <Iconify icon="solar:trash-bin-trash-bold" />
-            </IconButton>
-          </Stack>
+          {['1', '2'].includes(`${user?.role}`) && (
+            <Stack direction="row" gap={1}>
+              <IconButton sx={{ color: 'error.main' }} color="default" onClick={handleDelete}>
+                <Iconify icon="solar:trash-bin-trash-bold" />
+              </IconButton>
+            </Stack>
+          )}
         </TableCell>
       </TableRow>
 
-      {view.value && (
-        <InvoiceInfoDialog
-          open={view.value}
-          data={kassBankExpedniture?.find((kb) => kb?.kassa_id === row?.kassa_id)}
-          onClose={view.onFalse}
-          loading={kassBankExpednitureLoading}
-        />
-      )}
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}

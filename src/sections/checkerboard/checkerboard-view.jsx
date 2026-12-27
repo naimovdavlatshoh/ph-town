@@ -28,7 +28,7 @@ import VisualImageMapper from '../image-map/VisualIImageMapper';
 
 const STATUS_OPTIONS = [
   { value: '1', label: 'Свободно', color: '#22c55e', statuses: ['1'] },
-  { value: '2', label: 'Забронировано / Временная бронь', color: '#f59e0b', statuses: ['2', '4'] },
+  { value: '2', label: 'Забронировано', color: '#f59e0b', statuses: ['2', '4'] },
   { value: '3', label: 'Продано', color: '#ef4444', statuses: ['3'] },
 ];
 
@@ -99,8 +99,8 @@ export default function CheckerboardView({ objectId }) {
                   value={n}
                   color="primary"
                   sx={{
-                    width: 34,
-                    height: 34,
+                    width: 40,
+                    height: 40,
                     fontWeight: 700,
                     fontSize: 13,
                     borderRadius: '8px !important',
@@ -125,23 +125,24 @@ export default function CheckerboardView({ objectId }) {
               {STATUS_OPTIONS.map(({ value, label, color }) => {
                 const selected = roomsStatusFilter === value;
                 return (
-                  <Tooltip key={value} title={label} arrow>
-                    <Box
-                      onClick={() => setRoomsStatusFilter(selected ? null : value)}
-                      sx={{
-                        width: 28,
-                        height: 28,
-                        borderRadius: '7px',
-                        bgcolor: color,
-                        opacity: selected ? 1 : 0.28,
-                        cursor: 'pointer',
-                        outline: selected ? `2px solid ${color}` : '2px solid transparent',
-                        outlineOffset: 2,
-                        transition: 'all 0.15s ease',
-                        '&:hover': { opacity: 0.85 },
-                      }}
-                    />
-                  </Tooltip>
+                  <Button
+                    key={value}
+                    variant="outlined"
+                    aria-pressed={selected}
+                    onClick={() => setRoomsStatusFilter(selected ? null : value)}
+                    startIcon={
+                      <Box
+                        sx={{ width: 14, height: 14, borderRadius: '4px', bgcolor: color }}
+                      />
+                    }
+                    sx={{
+                      whiteSpace: 'nowrap',
+                      opacity: selected || roomsStatusFilter === null ? 1 : 0.48,
+                      ...(selected && { borderColor: color, boxShadow: `0 0 0 1px ${color}` }),
+                    }}
+                  >
+                    {label}
+                  </Button>
                 );
               })}
             </Stack>
@@ -167,15 +168,15 @@ export default function CheckerboardView({ objectId }) {
               }
             }}
           >
-            <ToggleButton color="primary" value="checkerboard" sx={{ px: 1.5, gap: 0.5, height: 34 }}>
+            <ToggleButton color="primary" value="checkerboard" sx={{ px: 1.5, gap: 0.5, height: 40 }}>
               <Iconify icon="bxs:chess" width={16} />
               Шахматка
             </ToggleButton>
-            <ToggleButton color="primary" value="visual" sx={{ px: 1.5, gap: 0.5, height: 34, display: 'none' }}>
+            <ToggleButton color="primary" value="visual" sx={{ px: 1.5, gap: 0.5, height: 40, display: 'none' }}>
               <Iconify icon="lets-icons:3d-box" width={16} />
               Визуальное
             </ToggleButton>
-            <ToggleButton color="success" value="360tour" sx={{ px: 1.5, gap: 0.5, height: 34 }}>
+            <ToggleButton color="success" value="360tour" sx={{ px: 1.5, gap: 0.5, height: 40 }}>
               <Iconify icon="mdi:rotate-360" width={16} />
               360 Tour
             </ToggleButton>
@@ -191,7 +192,7 @@ export default function CheckerboardView({ objectId }) {
                 variant="soft"
                 onClick={handleClear}
                 startIcon={<Iconify icon="pajamas:clear-all" width={14} />}
-                sx={{ height: 34, whiteSpace: 'nowrap' }}
+                sx={{ height: 40, whiteSpace: 'nowrap' }}
               >
                 Очистить
               </Button>
@@ -269,7 +270,7 @@ function PriceFilter({ value, onApply }) {
         sx={{ width: 130 }}
       />
       <Tooltip title="Применить" arrow>
-        <IconButton color="primary" size="small" onClick={apply} sx={{ height: 34, width: 34 }}>
+        <IconButton color="primary" size="small" onClick={apply} sx={{ height: 40, width: 40 }}>
           <Iconify icon="mdi:check" width={18} />
         </IconButton>
       </Tooltip>

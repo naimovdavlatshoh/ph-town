@@ -95,7 +95,7 @@ export default function OverdueTableRow({ row, selected }) {
       </TableCell>
 
       {/* Клиент */}
-      <TableCell>
+      <TableCell sx={{ minWidth: 240 }}>
         <Stack direction="row" alignItems="center" spacing={1.5}>
           <Avatar
             sx={{
@@ -109,10 +109,10 @@ export default function OverdueTableRow({ row, selected }) {
             {initial}
           </Avatar>
           <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-            <Typography variant="subtitle2" noWrap>
+            <Typography variant="subtitle2">
               {displayName || '—'}
             </Typography>
-            <Label variant="soft" color={business ? 'info' : 'default'} sx={{ height: 18, fontSize: 11 }}>
+            <Label variant="soft" color={business ? 'info' : 'default'} sx={{ alignSelf: 'flex-start' }}>
               {business ? 'Юр. лицо' : 'Физ. лицо'}
             </Label>
           </Stack>

@@ -19,6 +19,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { _invoices } from 'src/_mock';
+import { pinnedColumns } from 'src/theme/css';
+import { useAuthContext } from 'src/auth/hooks';
 import { useGetRealtorContracts } from 'src/api/realtor';
 
 import Iconify from 'src/components/iconify';
@@ -65,6 +67,8 @@ const defaultFilters = {
 // ----------------------------------------------------------------------
 
 export default function RealtorContractsListView() {
+  const { user } = useAuthContext();
+
   const [rateChangeLoading, setRateChangeLoading] = useState(false);
 
   const rateModal = useBoolean();
@@ -134,15 +138,17 @@ export default function RealtorContractsListView() {
             mb: { xs: 3, md: 5 },
           }}
           action={
-            <Stack direction="row" gap={1}>
-              <Button
-                onClick={addContract.onTrue}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Закрепить контракт
-              </Button>
-            </Stack>
+            ['1', '2'].includes(`${user?.role}`) && (
+              <Stack direction="row" gap={1}>
+                <Button
+                  onClick={addContract.onTrue}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Закрепить контракт
+                </Button>
+              </Stack>
+            )
           }
         />
 
@@ -226,7 +232,7 @@ export default function RealtorContractsListView() {
             />
 
             <Scrollbar>
-              <Table size="small" sx={{ minWidth: 800 }}>
+              <Table size="small" sx={[{ minWidth: 800 }, pinnedColumns]}>
                 <TableHeadCustom headLabel={TABLE_HEAD} />
 
                 <TableBody>

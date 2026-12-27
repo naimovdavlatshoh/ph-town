@@ -40,6 +40,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { CUSTOM_BASE_URL } from 'src/utils/custom-base-url';
 import { fNumber, fCurrency } from 'src/utils/format-number';
 
+import { useAuthContext } from 'src/auth/hooks';
 import { useGetCurrency } from 'src/api/currency';
 import { useGetApartmentInfo, useGetApartmentImages } from 'src/api/apartment';
 
@@ -116,6 +117,7 @@ export default function CheckerboardRoomDetails({
   reserve,
   dereserve,
 }) {
+  const { user } = useAuthContext();
   const { currency } = useGetCurrency();
   const { apartment } = useGetApartmentInfo(roomId);
   const { images } = useGetApartmentImages(roomId);
@@ -218,6 +220,8 @@ export default function CheckerboardRoomDetails({
   const isSold = status === '3';
   const isFree = status === '1';
   const isTempReserved = status === '4';
+  // Бронь и новый контракт бэкенд разрешает ролям 1, 2 и 3.
+  const canSell = ['1', '2', '3'].includes(`${user?.role}`);
 
   const totalUSD = apartment?.apartment_area * priceSquareMeter;
   const totalUZS = currency * totalUSD;
@@ -909,7 +913,7 @@ export default function CheckerboardRoomDetails({
         {/* ── Actions ── */}
         <DialogActions className={styles.notPrint} sx={{ px: 2.5, py: 1.5, gap: 1, borderTop: '1px solid', borderColor: 'divider' }}>
           {/* Temp reserved: dereserve */}
-          {isTempReserved && (
+          {isTempReserved && canSell && (
             <Button
               color="error"
               variant="contained"
@@ -936,45 +940,49 @@ export default function CheckerboardRoomDetails({
           {/* Free: reserve + contract + VR */}
           {isFree && (
             <>
-              <Button
-                color="info"
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:time-fill" />}
-                onClick={reserveModal.onTrue}
-                sx={{
-                  borderRadius: 1.5,
-                  px: 2,
-                  py: 0.85,
-                  fontWeight: 600,
-                  textTransform: 'none',
-                  boxShadow: (theme) => `0 6px 16px 0 ${alpha(theme.palette.info.main, 0.28)}`,
-                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-                  '&:hover': {
-                    transform: 'translateY(-1px)',
-                    boxShadow: (theme) => `0 8px 20px 0 ${alpha(theme.palette.info.main, 0.4)}`,
-                  },
-                }}
-              >
-                Забронировать
-              </Button>
-              <Button
-                variant="soft"
-                color="warning"
-                startIcon={<Iconify icon="healthicons:i-documents-accepted-outline" />}
-                component={RouterLink}
-                href={paths.dashboard.contracts.new(apartment?.apartment_id)}
-                sx={{
-                  borderRadius: 1.5,
-                  px: 2,
-                  py: 0.85,
-                  fontWeight: 600,
-                  textTransform: 'none',
-                  transition: 'transform 0.15s ease',
-                  '&:hover': { transform: 'translateY(-1px)' },
-                }}
-              >
-                Оформить
-              </Button>
+              {canSell && (
+                <>
+                  <Button
+                    color="info"
+                    variant="contained"
+                    startIcon={<Iconify icon="mingcute:time-fill" />}
+                    onClick={reserveModal.onTrue}
+                    sx={{
+                      borderRadius: 1.5,
+                      px: 2,
+                      py: 0.85,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                      boxShadow: (theme) => `0 6px 16px 0 ${alpha(theme.palette.info.main, 0.28)}`,
+                      transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                      '&:hover': {
+                        transform: 'translateY(-1px)',
+                        boxShadow: (theme) => `0 8px 20px 0 ${alpha(theme.palette.info.main, 0.4)}`,
+                      },
+                    }}
+                  >
+                    Забронировать
+                  </Button>
+                  <Button
+                    variant="soft"
+                    color="warning"
+                    startIcon={<Iconify icon="healthicons:i-documents-accepted-outline" />}
+                    component={RouterLink}
+                    href={paths.dashboard.contracts.new(apartment?.apartment_id)}
+                    sx={{
+                      borderRadius: 1.5,
+                      px: 2,
+                      py: 0.85,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                      transition: 'transform 0.15s ease',
+                      '&:hover': { transform: 'translateY(-1px)' },
+                    }}
+                  >
+                    Оформить
+                  </Button>
+                </>
+              )}
               {apartment?.vr_url && (
                 <Button
                   variant="soft"

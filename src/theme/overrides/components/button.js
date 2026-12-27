@@ -1,7 +1,11 @@
 import { alpha } from '@mui/material/styles';
 import { buttonClasses } from '@mui/material/Button';
+import { autocompleteClasses } from '@mui/material/Autocomplete';
 
 // ----------------------------------------------------------------------
+
+// Экран с управлением пальцем: планшет, телефон. На мыши размеры прежние.
+const TOUCH = '@media (pointer: coarse)';
 
 const COLORS = ['primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
@@ -101,6 +105,7 @@ export function button(theme) {
         fontSize: 13,
         paddingLeft: 8,
         paddingRight: 8,
+        [TOUCH]: { height: 40 },
         ...(textVariant && {
           paddingLeft: 4,
           paddingRight: 4,
@@ -109,6 +114,7 @@ export function button(theme) {
       ...(mediumSize && {
         paddingLeft: 12,
         paddingRight: 12,
+        [TOUCH]: { minHeight: 44 },
         ...(textVariant && {
           paddingLeft: 8,
           paddingRight: 8,
@@ -133,6 +139,19 @@ export function button(theme) {
     MuiButton: {
       styleOverrides: {
         root: ({ ownerState }) => rootStyles(ownerState),
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: ({ ownerState }) => ({
+          [TOUCH]: {
+            [`&:not(.${autocompleteClasses.popupIndicator}, .${autocompleteClasses.clearIndicator})`]:
+              {
+                minWidth: ownerState.size === 'small' ? 40 : 44,
+                minHeight: ownerState.size === 'small' ? 40 : 44,
+              },
+          },
+        }),
       },
     },
   };

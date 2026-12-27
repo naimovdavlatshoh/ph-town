@@ -140,7 +140,7 @@ export function ChartCard({ title, subtitle, icon, color, loading, isEmpty, expl
         </Box>
 
         {explanation && (
-          <Tooltip title={explanation} arrow placement="top">
+          <Tooltip title={explanation} arrow placement="top" enterTouchDelay={0}>
             <Box
               component="span"
               sx={{

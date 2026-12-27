@@ -236,7 +236,7 @@ export default function StatisticView() {
 
       {/* KPI row */}
       <Grid container spacing={3} sx={{ mb: 1 }}>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} xl={3}>
           <StatCard
             title="Подписано контрактов"
             value={loading ? '—' : fmtFull(kpi.signed)}
@@ -245,7 +245,7 @@ export default function StatisticView() {
             color="primary"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} xl={3}>
           <StatCard
             title="Оплачено"
             value={loading ? '—' : `${fmtCompact(kpi.paid)} сум`}
@@ -254,7 +254,7 @@ export default function StatisticView() {
             color="info"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} xl={3}>
           <StatCard
             title="Продано квартир"
             value={loading ? '—' : fmtFull(kpi.soldFlats)}
@@ -263,7 +263,7 @@ export default function StatisticView() {
             color="secondary"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} xl={3}>
           <StatCard
             title="Продано площади"
             value={loading ? '—' : `${fmtCompact(kpi.soldArea)} м²`}

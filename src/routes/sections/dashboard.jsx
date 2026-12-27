@@ -155,7 +155,7 @@ export const dashboardRoutes = [
       {
         path: 'home',
         element: (
-          <RoleBasedGuard hasContent roles={['1', '4', '6']}>
+          <RoleBasedGuard hasContent roles={['1']}>
             <StatisticPage />
           </RoleBasedGuard>
         ),
@@ -190,7 +190,7 @@ export const dashboardRoutes = [
           {
             path: ':id/edit',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
+              <RoleBasedGuard hasContent roles={['1', '2']}>
                 <ClientEditPage />{' '}
               </RoleBasedGuard>
             ),
@@ -219,7 +219,7 @@ export const dashboardRoutes = [
           {
             path: ':id',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3']}>
+              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
                 <ObjectDetailPage />
               </RoleBasedGuard>
             ),
@@ -245,7 +245,7 @@ export const dashboardRoutes = [
           {
             path: ':projectId/:blockId/',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3']}>
+              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
                 <BlockDetailPage />
               </RoleBasedGuard>
             ),
@@ -268,7 +268,7 @@ export const dashboardRoutes = [
           {
             path: 'new',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
+              <RoleBasedGuard hasContent roles={['1', '2', '3']}>
                 <ContractCreatePage />
               </RoleBasedGuard>
             ),
@@ -276,7 +276,7 @@ export const dashboardRoutes = [
           {
             path: 'new/:id',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
+              <RoleBasedGuard hasContent roles={['1', '2', '3']}>
                 <ContractCreatePage />
               </RoleBasedGuard>
             ),
@@ -284,7 +284,7 @@ export const dashboardRoutes = [
           {
             path: ':id/edit',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
+              <RoleBasedGuard hasContent roles={['1', '2']}>
                 <ContractEditPage />
               </RoleBasedGuard>
             ),
@@ -349,7 +349,7 @@ export const dashboardRoutes = [
       {
         path: 'barter',
         element: (
-          <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
+          <RoleBasedGuard hasContent roles={['1', '2', '5']}>
             <BarterListPage />
           </RoleBasedGuard>
         ),
@@ -379,7 +379,7 @@ export const dashboardRoutes = [
           {
             path: 'new/:id',
             element: (
-              <RoleBasedGuard hasContent roles={['1', '2', '3', '5']}>
+              <RoleBasedGuard hasContent roles={['1', '2', '3']}>
                 <ContractCreatePage />
               </RoleBasedGuard>
             ),
@@ -509,7 +509,7 @@ export const dashboardRoutes = [
         children: [
           {
             element: (
-              <RoleBasedGuard hasContent roles={['1','5']}>
+              <RoleBasedGuard hasContent roles={['1', '2', '5']}>
                 <RealtorListPage />
               </RoleBasedGuard>
             ),

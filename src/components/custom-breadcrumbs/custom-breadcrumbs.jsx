@@ -31,7 +31,7 @@ export default function CustomBreadcrumbs({
 
   return (
     <Box sx={{ ...sx }}>
-      <Stack direction="row" alignItems="center">
+      <Stack direction="row" alignItems="center" flexWrap="wrap" gap={2}>
         <Box sx={{ flexGrow: 1 }}>
           {/* HEADING */}
           {heading && (
@@ -71,7 +71,7 @@ export default function CustomBreadcrumbs({
         </Box>
 
         {action && (
-          <Stack direction="row" alignItems="center" gap={actionGap} sx={{ flexShrink: 0 }} pr={6}>
+          <Stack direction="row" alignItems="center" gap={actionGap} sx={{ flexShrink: 0 }}>
             {' '}
             {action}{' '}
           </Stack>

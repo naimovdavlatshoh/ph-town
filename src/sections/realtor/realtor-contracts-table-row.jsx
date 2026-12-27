@@ -17,6 +17,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fCurrency } from 'src/utils/format-number';
 
+import { useAuthContext } from 'src/auth/hooks';
+
 import Iconify from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -69,6 +71,8 @@ export default function RealtorContractsTableRow({
     realtor_surname,
     total_price,
   } = row;
+
+  const { user } = useAuthContext();
 
   const [openComment, setOpenComment] = useState(false);
 
@@ -148,14 +152,16 @@ export default function RealtorContractsTableRow({
         </TableCell> */}
 
         <TableCell align="right" sx={{ px: 1 }}>
-          <Stack direction="row" gap={1}>
-            <IconButton sx={{ color: 'info.warning' }} color="default" onClick={edit.onTrue}>
-              <Iconify icon="solar:pen-bold" />
-            </IconButton>
-            <IconButton sx={{ color: 'error.main' }} color="default" onClick={handleDelete}>
-              <Iconify icon="solar:trash-bin-trash-bold" />
-            </IconButton>
-          </Stack>
+          {['1', '2'].includes(`${user?.role}`) && (
+            <Stack direction="row" gap={1}>
+              <IconButton sx={{ color: 'info.warning' }} color="default" onClick={edit.onTrue}>
+                <Iconify icon="solar:pen-bold" />
+              </IconButton>
+              <IconButton sx={{ color: 'error.main' }} color="default" onClick={handleDelete}>
+                <Iconify icon="solar:trash-bin-trash-bold" />
+              </IconButton>
+            </Stack>
+          )}
         </TableCell>
       </TableRow>
       <ConfirmDialog

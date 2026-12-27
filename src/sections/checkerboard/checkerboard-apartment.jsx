@@ -112,7 +112,7 @@ const CheckerboardApartment = ({ apartment, reserve, dereserve }) => {
               </Typography>
               <Typography
                 sx={{
-                  fontSize: 8.5,
+                  fontSize: 10,
                   lineHeight: 1.3,
                   color: 'rgba(255,255,255,0.88)',
                   letterSpacing: '0.01em',

@@ -257,7 +257,7 @@ export default function ContractApartmentDetails({ invoice, contract, refresh })
   };
 
   const renderCopyButton = () => {
-    if (contract?.contract_status === '1') {
+    if (contract?.contract_status === '1' && ['1', '2'].includes(`${user?.role}`)) {
       return (
         <Tooltip title={file ? "Нажмите 'Сохранить' для сохранения" : 'Загрузить копию договора'}>
           <Stack direction="row" alignItems="center" spacing={0.5}>
@@ -415,7 +415,7 @@ export default function ContractApartmentDetails({ invoice, contract, refresh })
   // -------------------- Render: График оплат --------------------
 
   const paymentsDayList = (
-    <TableContainer sx={{ overflow: 'unset', mt: 5 }}>
+    <TableContainer sx={{ overflow: 'unset', mt: 3 }}>
       <Scrollbar>
         <Table sx={{ minWidth: 480 }}>
           <TableHead>
@@ -491,7 +491,7 @@ export default function ContractApartmentDetails({ invoice, contract, refresh })
   );
 
   return (
-    <Stack spacing={1}>
+    <Stack spacing={3}>
       {renderContractInfo}
 
       <ContractWidgets
@@ -534,14 +534,16 @@ export default function ContractApartmentDetails({ invoice, contract, refresh })
         }}
       />
 
-      <Grid container spacing={1}>
-        <Grid xs={6}>
-          <Card sx={{ py: 5, px: 5 }}>
+      <Grid container spacing={3}>
+        <Grid xs={12} lg={6}>
+          <Card sx={{ p: 3 }}>
+            <Typography variant="h6">График оплат</Typography>
             {contract?.paymentday?.length ? paymentsDayList : <EmptyContent title="Нет данных" />}
           </Card>
         </Grid>
-        <Grid xs={6}>
-          <Card sx={{ py: 5, px: 5 }}>
+        <Grid xs={12} lg={6}>
+          <Card sx={{ p: 3 }}>
+            <Typography variant="h6">История оплат</Typography>
             {contract?.paymentlist?.length ? (
               <ContractPaymentListTable contract={contract} />
             ) : (

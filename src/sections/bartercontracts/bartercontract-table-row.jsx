@@ -28,6 +28,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { fCurrency } from 'src/utils/format-number';
 import { fDate, fTime } from 'src/utils/format-time';
 
+import { useAuthContext } from 'src/auth/hooks';
+
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
@@ -95,6 +97,8 @@ export default function BarterContractTableRow({
     invoice_number,
     is_terminated,
   } = row;
+
+  const { user } = useAuthContext();
 
   const contractTypeColor = (() => {
     if (contract_cash_type === '1') {
@@ -215,39 +219,41 @@ export default function BarterContractTableRow({
         </TableCell>
 
         {/* Клиент */}
-        <TableCell sx={{ display: 'flex', alignItems: 'center', minWidth: 240 }}>
-          {renderAvatar}
-          <ListItemText
-            disableTypography
-            primary={
-              <Link
-                component={RouterLink}
-                href={paths.dashboard.clients.details(row?.client_id)}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
-                  {renderClientName(row.client_info)}
-                </Typography>
-              </Link>
-            }
-            secondary={
-              <Stack direction="row" alignItems="center" gap={0.75} sx={{ mt: 0.25 }}>
-                <Typography variant="caption" sx={{ color: 'text.disabled' }} noWrap>
-                  {String(client_type) === '0' && 'Физ.лицо'}
-                  {String(client_type) === '1' && 'Юр.лицо'}
-                </Typography>
-                {contract_cash_type !== undefined && contract_cash_type !== null && (
-                  <Label
-                    variant="soft"
-                    color={contractTypeColor}
-                    sx={{ height: 20, fontSize: 11 }}
-                  >
-                    {contractTypeLabel}
-                  </Label>
-                )}
-              </Stack>
-            }
-          />
+        <TableCell sx={{ minWidth: 280 }}>
+          <Stack direction="row" alignItems="center">
+            {renderAvatar}
+            <ListItemText
+              disableTypography
+              primary={
+                <Link
+                  component={RouterLink}
+                  href={paths.dashboard.clients.details(row?.client_id)}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {renderClientName(row.client_info)}
+                  </Typography>
+                </Link>
+              }
+              secondary={
+                <Stack direction="row" alignItems="center" gap={0.75} sx={{ mt: 0.25 }}>
+                  <Typography variant="caption" sx={{ color: 'text.disabled' }} noWrap>
+                    {String(client_type) === '0' && 'Физ.лицо'}
+                    {String(client_type) === '1' && 'Юр.лицо'}
+                  </Typography>
+                  {contract_cash_type !== undefined && contract_cash_type !== null && (
+                    <Label
+                      variant="soft"
+                      color={contractTypeColor}
+                      sx={{ height: 20, fontSize: 11 }}
+                    >
+                      {contractTypeLabel}
+                    </Label>
+                  )}
+                </Stack>
+              }
+            />
+          </Stack>
         </TableCell>
 
         {/* Комментарий */}
@@ -277,7 +283,7 @@ export default function BarterContractTableRow({
             variant="body2"
             sx={{
               fontWeight: 600,
-              fontFamily: 'monospace',
+              fontVariantNumeric: 'tabular-nums',
               color: makeColor(payment_amount) || 'text.primary',
             }}
           >
@@ -298,7 +304,7 @@ export default function BarterContractTableRow({
               variant="body2"
               sx={{
                 fontWeight: 700,
-                fontFamily: 'monospace',
+                fontVariantNumeric: 'tabular-nums',
                 color: makeColor(real_payment_amount_uzs) || 'success.dark',
               }}
             >
@@ -317,7 +323,7 @@ export default function BarterContractTableRow({
             <Typography
               variant="body2"
               sx={{
-                fontFamily: 'monospace',
+                fontVariantNumeric: 'tabular-nums',
                 color: makeColor(payment_amount_usd) || 'text.secondary',
               }}
             >
@@ -333,7 +339,7 @@ export default function BarterContractTableRow({
         {/* Курс контракта */}
         <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
           {contract_exchange_rate ? (
-            <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
+            <Typography variant="body2" sx={{ fontVariantNumeric: 'tabular-nums' }}>
               {fCurrency(contract_exchange_rate)}
             </Typography>
           ) : (
@@ -346,7 +352,7 @@ export default function BarterContractTableRow({
         {/* Курс оплаты */}
         <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
           {payment_exchange_rate ? (
-            <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
+            <Typography variant="body2" sx={{ fontVariantNumeric: 'tabular-nums' }}>
               {fCurrency(payment_exchange_rate)}
             </Typography>
           ) : (
@@ -427,11 +433,13 @@ export default function BarterContractTableRow({
                 <Iconify icon="material-symbols:print" />
               </IconButton>
             </Tooltip>
-            <Tooltip title="Удалить">
-              <IconButton sx={{ color: 'error.main' }} onClick={handleDelete}>
-                <Iconify icon="solar:trash-bin-trash-bold" />
-              </IconButton>
-            </Tooltip>
+            {['1', '2'].includes(`${user?.role}`) && (
+              <Tooltip title="Удалить">
+                <IconButton sx={{ color: 'error.main' }} onClick={handleDelete}>
+                  <Iconify icon="solar:trash-bin-trash-bold" />
+                </IconButton>
+              </Tooltip>
+            )}
           </Stack>
         </TableCell>
       </TableRow>

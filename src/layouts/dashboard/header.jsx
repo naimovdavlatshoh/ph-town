@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
+import Button from '@mui/material/Button';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
@@ -17,7 +18,6 @@ import { useAuthContext } from 'src/auth/hooks';
 import { useGetCurrency } from 'src/api/currency';
 
 import Logo from 'src/components/logo';
-import Label from 'src/components/label';
 import SvgColor from 'src/components/svg-color';
 import { useSettingsContext } from 'src/components/settings';
 
@@ -53,7 +53,7 @@ export default function Header({ onOpenNav }) {
       {lgUp && isNavHorizontal && <Logo sx={{ mr: 2.5 }} />}
 
       {!lgUp && (
-        <IconButton onClick={onOpenNav}>
+        <IconButton aria-label="Меню" onClick={onOpenNav}>
           <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
         </IconButton>
       )}
@@ -68,9 +68,9 @@ export default function Header({ onOpenNav }) {
         spacing={{ xs: 0.5, sm: 1 }}
       >
         {['1', '2'].includes(user?.role) && (
-          <Label onClick={currencyDialog.onTrue} variant="filled">
+          <Button variant="soft" onClick={currencyDialog.onTrue}>
             1 USD = {fCurrency(currency)} UZS
-          </Label>
+          </Button>
         )}
         {/* <LanguagePopover />
 

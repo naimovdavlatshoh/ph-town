@@ -193,7 +193,9 @@ export default function RoomTableRow({
           </Tooltip>
 
           <Switch
-            disabled={!['1', '5'].includes(localStockStatus)}
+            disabled={
+              !['1', '5'].includes(localStockStatus) || !['1', '2'].includes(`${user?.role}`)
+            }
             checked={localStockStatus !== '5'}
             onChange={() => updateApartmentStockStatus()}
           />

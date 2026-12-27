@@ -76,15 +76,12 @@ export default function InvoiceTableToolbar({
     <>
       <Stack
         spacing={2}
-        alignItems={{ xs: 'flex-end', md: 'center' }}
+        alignItems={{ xs: 'flex-end', sm: 'center' }}
         direction={{
           xs: 'column',
-          md: 'row',
+          sm: 'row',
         }}
-        sx={{
-          p: 2.5,
-          pr: { xs: 2.5, md: 1 },
-        }}
+        sx={{ p: 2.5 }}
       >
         <DatePicker
           disableFuture={filters.endDate}
@@ -93,7 +90,7 @@ export default function InvoiceTableToolbar({
           onChange={handleFilterStartDate}
           slotProps={{ textField: { fullWidth: true } }}
           sx={{
-            maxWidth: { md: 180 },
+            maxWidth: { sm: 180 },
           }}
         />
 
@@ -110,10 +107,10 @@ export default function InvoiceTableToolbar({
             },
           }}
           sx={{
-            maxWidth: { md: 180 },
+            maxWidth: { sm: 180 },
             [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
+              position: { sm: 'absolute' },
+              bottom: { sm: -40 },
             },
           }}
         />

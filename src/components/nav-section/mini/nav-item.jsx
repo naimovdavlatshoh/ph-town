@@ -165,9 +165,7 @@ const StyledNavItem = styled(ListItemButton, {
       height: 22,
       flexShrink: 0,
     },
-    label: {
-      textTransform: 'capitalize',
-    },
+    label: {},
     caption: {
       color: theme.palette.text.disabled,
     },

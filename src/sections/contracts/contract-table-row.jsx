@@ -155,22 +155,33 @@ export default function ContractTableRow({
         selected={selected}
         sx={{
           ...(isInactive && {
-            bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+            // Фон на ячейках, а не на строке: иначе закреплённые колонки остаются белыми.
+            '& > td': {
+              backgroundImage: (theme) => {
+                const color = alpha(theme.palette.grey[500], 0.04);
+                return `linear-gradient(${color}, ${color})`;
+              },
+            },
           }),
         }}
       >
         {/* Контракт */}
         <TableCell sx={{ whiteSpace: 'nowrap' }}>
-          <Typography
-            variant="subtitle2"
-            sx={{ color: isInactive ? 'text.disabled' : 'text.primary' }}
+          <Link
+            component={RouterLink}
+            href={paths.dashboard.contracts.details(contract_id)}
+            sx={{
+              typography: 'subtitle2',
+              color: isInactive ? 'text.disabled' : 'primary.main',
+              ...(isDeleted && { pointerEvents: 'none' }),
+            }}
           >
             {contract_number}
-          </Typography>
+          </Link>
         </TableCell>
 
         {/* Клиент */}
-        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+        <TableCell sx={{ minWidth: 220 }}>
           <Stack spacing={0.25}>
             <Link
               component={RouterLink}
@@ -282,7 +293,11 @@ export default function ContractTableRow({
               <Box component="span">
                 <Switch
                   size="small"
-                  disabled={isInactive || contract_status !== '2'}
+                  disabled={
+                    isInactive ||
+                    contract_status !== '2' ||
+                    !['1', '2'].includes(`${user?.role}`)
+                  }
                   defaultChecked={send_an_sms === '1' && !isInactive}
                   onChange={(event) => handleToggleSms(event.target.checked, contract_id)}
                 />

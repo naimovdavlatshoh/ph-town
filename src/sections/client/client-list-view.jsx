@@ -22,6 +22,7 @@ import { useParams, useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { useAuthContext } from 'src/auth/hooks';
 import { useGetClients, useSearchClients } from 'src/api/clients';
 
 import Iconify from 'src/components/iconify';
@@ -52,6 +53,9 @@ export default function ClientListView() {
   const { page: pageNum } = useParams();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  const { user } = useAuthContext();
+
+  const canManage = ['1', '2'].includes(`${user?.role}`);
 
   const confirmRows = useBoolean();
   const confirmDelete = useBoolean();
@@ -151,7 +155,7 @@ export default function ClientListView() {
       field: 'client_name',
       headerName: 'Ф.И.О / Название',
       flex: 1,
-      minWidth: 360,
+      minWidth: 230,
       hideable: false,
       renderCell: (params) => (
         <Link component={RouterLink} href={paths.dashboard.clients.details(params?.row?.client_id)}>
@@ -222,21 +226,25 @@ export default function ClientListView() {
           label="Посмотреть"
           onClick={() => handleViewRow(params.row.client_id)}
         />,
-        <GridActionsCellItem
-          showInMenu
-          icon={<Iconify icon="solar:pen-bold" />}
-          label="Изменить"
-          onClick={() => handleEditRow(params.row.client_id)}
-        />,
-        <GridActionsCellItem
-          showInMenu
-          icon={<Iconify icon="solar:trash-bin-trash-bold" />}
-          label="Удалить"
-          onClick={() => {
-            handleConfirmDeleteRow(params.row.client_id);
-          }}
-          sx={{ color: 'error.main' }}
-        />,
+        ...(canManage
+          ? [
+              <GridActionsCellItem
+                showInMenu
+                icon={<Iconify icon="solar:pen-bold" />}
+                label="Изменить"
+                onClick={() => handleEditRow(params.row.client_id)}
+              />,
+              <GridActionsCellItem
+                showInMenu
+                icon={<Iconify icon="solar:trash-bin-trash-bold" />}
+                label="Удалить"
+                onClick={() => {
+                  handleConfirmDeleteRow(params.row.client_id);
+                }}
+                sx={{ color: 'error.main' }}
+              />,
+            ]
+          : []),
       ],
     },
   ];
@@ -289,10 +297,10 @@ export default function ClientListView() {
 
         <Card
           sx={{
-            height: { xs: 800, md: 2 },
-            flexGrow: { md: 1 },
-            display: { md: 'flex' },
-            flexDirection: { md: 'column' },
+            height: { xs: 800, sm: 2 },
+            flexGrow: { sm: 1 },
+            display: { sm: 'flex' },
+            flexDirection: { sm: 'column' },
           }}
         >
           <DataGrid

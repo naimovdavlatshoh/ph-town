@@ -82,8 +82,7 @@ export default function BarterTwoTableRow({ row }) {
       <TableCell>
         <Typography
           variant="body2"
-          noWrap
-          sx={{ color: 'success.dark', fontWeight: 500, maxWidth: 240 }}
+          sx={{ color: 'success.dark', fontWeight: 500, minWidth: 180 }}
         >
           {client_full_name}
         </Typography>
@@ -116,7 +115,7 @@ export default function BarterTwoTableRow({ row }) {
       {/* Комментарий */}
       <TableCell sx={{ maxWidth: 160 }}>
         {barter_comments ? (
-          <Tooltip title={barter_comments} arrow>
+          <Tooltip title={barter_comments} arrow enterTouchDelay={0}>
             <Typography
               variant="caption"
               sx={{

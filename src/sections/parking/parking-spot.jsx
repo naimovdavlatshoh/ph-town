@@ -66,7 +66,7 @@ const ParkingSpot = ({ spot }) => {
   }
 
   return (
-    <Tooltip title={tooltipContent} arrow placement="top">
+    <Tooltip title={tooltipContent} arrow placement="top" enterTouchDelay={0}>
       <Box
         sx={{
           position: 'relative',

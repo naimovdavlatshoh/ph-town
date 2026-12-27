@@ -27,6 +27,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { fDate } from 'src/utils/format-time';
 import { fNumber } from 'src/utils/format-number';
 
+import { useAuthContext } from 'src/auth/hooks';
+
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
@@ -64,6 +66,7 @@ export default function BarterOneTableRow({ row, onAddResale }) {
   const isPlus = String(profit_status) === '1';
   // Перепродажи ещё не было — ни разницы, ни плюса/минуса нет (как «Не продано» в Excel).
   const isSold = Boolean(resale_value);
+  const { user } = useAuthContext();
   const resaleDialog = useBoolean();
   const { enqueueSnackbar } = useSnackbar();
 
@@ -120,7 +123,7 @@ export default function BarterOneTableRow({ row, onAddResale }) {
 
         {/* Клиент */}
         <TableCell>
-          <Typography variant="body2" noWrap sx={{ maxWidth: 200 }}>
+          <Typography variant="body2" sx={{ minWidth: 180 }}>
             {client_full_name}
           </Typography>
         </TableCell>
@@ -136,7 +139,7 @@ export default function BarterOneTableRow({ row, onAddResale }) {
         {/* Комментарий */}
         <TableCell sx={{ maxWidth: 160 }}>
           {barter_comments ? (
-            <Tooltip title={barter_comments} arrow>
+            <Tooltip title={barter_comments} arrow enterTouchDelay={0}>
               <Typography
                 variant="caption"
                 sx={{
@@ -209,7 +212,7 @@ export default function BarterOneTableRow({ row, onAddResale }) {
                 width={14}
                 sx={{ mr: 0.5 }}
               />
-              {isPlus ? 'В Плюсе' : 'В Минусе'}
+              {isPlus ? 'В плюсе' : 'В минусе'}
             </Label>
           ) : (
             <Label variant="soft" color="default">
@@ -240,15 +243,17 @@ export default function BarterOneTableRow({ row, onAddResale }) {
               </IconButton>
             </Tooltip>
 
-            <Tooltip title="Перепродажа" arrow>
-              <IconButton
-                size="small"
-                onClick={resaleDialog.onTrue}
-                sx={{ color: 'text.secondary', '&:hover': { color: 'warning.main' } }}
-              >
-                <Iconify icon="solar:refresh-bold" width={18} />
-              </IconButton>
-            </Tooltip>
+            {['1', '2'].includes(`${user?.role}`) && (
+              <Tooltip title="Перепродажа" arrow>
+                <IconButton
+                  size="small"
+                  onClick={resaleDialog.onTrue}
+                  sx={{ color: 'text.secondary', '&:hover': { color: 'warning.main' } }}
+                >
+                  <Iconify icon="solar:refresh-bold" width={18} />
+                </IconButton>
+              </Tooltip>
+            )}
           </Stack>
         </TableCell>
       </TableRow>

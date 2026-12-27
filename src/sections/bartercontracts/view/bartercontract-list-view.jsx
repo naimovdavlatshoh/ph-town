@@ -6,16 +6,15 @@ import { isEqual, isSameDay } from 'date-fns';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { convert as convertNumberToWordsRu } from 'number-to-words-ru';
 
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import { useTheme } from '@mui/material/styles';
-import { Box, ButtonBase } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -28,6 +27,7 @@ import { isAfter } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
 import { _invoices } from 'src/_mock';
+import { pinnedColumns } from 'src/theme/css';
 import { useAuthContext } from 'src/auth/hooks';
 import { useGetBarterContracts } from 'src/api/bartercontracts';
 
@@ -45,7 +45,6 @@ import {
 } from 'src/components/table';
 
 // eslint-disable-next-line import/no-unresolved
-import clickLogo from '../../../../public/logo/Click.png';
 import PaymentsNewForm from '../../payments/payments-new-form';
 import PaymentsAnalytic from '../../payments/payments-analytic';
 import BarterContractTableRow from '../bartercontract-table-row';
@@ -364,26 +363,14 @@ export default function BarterContractListView() {
           action={
             <Stack direction="row" gap={1}>
               {['1', '2'].includes(user?.role) && (
-                <Stack
+                <Button
                   onClick={exportToExcel.onTrue}
-                  component={ButtonBase}
-                  // loading={loadingExcelFile}
-                  alignItems="center"
-                  width={100}
-                  height={50}
-                  sx={{
-                    background: '#01a76f',
-                    py: 1,
-                    px: 1,
-                    borderRadius: 1,
-                  }}
-                  direction="row"
+                  variant="soft"
+                  color="primary"
+                  startIcon={<Iconify icon="healthicons:excel-logo" />}
                 >
-                  <Iconify icon="healthicons:excel-logo" sx={{ width: 40, color: '#ffff' }} />
-                  <Box component="span" sx={{ color: '#fff', typography: 'body2' }}>
-                    Скачать
-                  </Box>
-                </Stack>
+                  Скачать Excel
+                </Button>
               )}
 
               <Button
@@ -405,53 +392,54 @@ export default function BarterContractListView() {
               mb: { xs: 3, md: 5 },
             }}
           >
-            <Scrollbar>
-              <Stack
-                direction="row"
-                divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
-                sx={{ py: 2 }}
-              >
-                <PaymentsAnalytic
-                  title={renderFilterDay(filters.startDate, filters.endDate)}
-                  total={byAllTotal}
-                  count={byAllCount}
-                  icon="pixelarticons:calendar-tomorrow"
-                  color={theme.palette.text.secondary}
-                />
-                <PaymentsAnalytic
-                  title="Наличные"
-                  total={byPaidTotal?.payment_amount || 0}
-                  count={byPaidTotal?.payment_method_count || 0}
-                  icon="iconoir:hand-cash"
-                  color={theme.palette.error.main}
-                />
+            <Box
+              sx={{
+                p: 2.5,
+                gap: 2,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              }}
+            >
+              <PaymentsAnalytic
+                title={renderFilterDay(filters.startDate, filters.endDate)}
+                total={byAllTotal}
+                count={byAllCount}
+                icon="pixelarticons:calendar-tomorrow"
+                color={theme.palette.text.secondary}
+              />
+              <PaymentsAnalytic
+                title="Наличные"
+                total={byPaidTotal?.payment_amount || 0}
+                count={byPaidTotal?.payment_method_count || 0}
+                icon="iconoir:hand-cash"
+                color={theme.palette.error.main}
+              />
 
-                <PaymentsAnalytic
-                  title="Терминал"
-                  total={byTerminalTotal?.payment_amount || 0}
-                  count={byTerminalTotal?.payment_method_count || 0}
-                  icon="solar:cash-out-outline"
-                  color={theme.palette.success.main}
-                />
+              <PaymentsAnalytic
+                title="Терминал"
+                total={byTerminalTotal?.payment_amount || 0}
+                count={byTerminalTotal?.payment_method_count || 0}
+                icon="solar:cash-out-outline"
+                color={theme.palette.success.main}
+              />
 
-                <PaymentsAnalytic
-                  title="Click"
-                  total={byClickTotal?.payment_amount || 0}
-                  count={byClickTotal?.payment_method_count || 0}
-                  icon="mdi:bank-outline"
-                  iconSrc={clickLogo}
-                  color={theme.palette.info.main}
-                />
-                <PaymentsAnalytic
-                  title="Банк"
-                  total={byP2PTotal?.payment_amount || 0}
-                  count={byP2PTotal?.payment_method_count || 0}
-                  price={getTotalAmount('pending')}
-                  icon="solar:card-transfer-broken"
-                  color={theme.palette.warning.main}
-                />
-              </Stack>
-            </Scrollbar>
+              <PaymentsAnalytic
+                title="Click"
+                total={byClickTotal?.payment_amount || 0}
+                count={byClickTotal?.payment_method_count || 0}
+                icon="mdi:bank-outline"
+                iconSrc="/logo/Click.png"
+                color={theme.palette.info.main}
+              />
+              <PaymentsAnalytic
+                title="Банк"
+                total={byP2PTotal?.payment_amount || 0}
+                count={byP2PTotal?.payment_method_count || 0}
+                price={getTotalAmount('pending')}
+                icon="solar:card-transfer-broken"
+                color={theme.palette.warning.main}
+              />
+            </Box>
           </Card>
         )}
         <Card>
@@ -534,7 +522,11 @@ export default function BarterContractListView() {
             />
 
             <Scrollbar>
-              <Table size="small" sx={{ minWidth: 800 }} aria-label="a dense table">
+              <Table
+                size="small"
+                sx={[{ minWidth: 800 }, pinnedColumns]}
+                aria-label="a dense table"
+              >
                 <TableHeadCustom headLabel={TABLE_HEAD} />
 
                 <TableBody>

@@ -14,25 +14,19 @@ import Iconify from 'src/components/iconify';
 
 export default function PaymentsAnalytic({ title, total, icon, iconSrc, color, percent, count }) {
   return (
-    <Stack
-      spacing={2.5}
-      direction="row"
-      alignItems="center"
-      justifyContent="center"
-      sx={{ width: 1, minWidth: 200 }}
-    >
+    <Stack spacing={1.5} direction="row" alignItems="center" sx={{ minWidth: 0 }}>
       <Stack alignItems="center" justifyContent="center" sx={{ position: 'relative' }}>
         {iconSrc ? (
           // eslint-disable-next-line jsx-a11y/alt-text
           <img src={iconSrc} width="90%" style={{ color, position: 'absolute' }} />
         ) : (
-          <Iconify icon={icon} width={32} sx={{ color, position: 'absolute' }} />
+          <Iconify icon={icon} width={28} sx={{ color, position: 'absolute' }} />
         )}
 
         <CircularProgress
           variant="determinate"
           value={percent}
-          size={56}
+          size={48}
           thickness={2}
           sx={{ color, opacity: 0.48 }}
         />
@@ -40,7 +34,7 @@ export default function PaymentsAnalytic({ title, total, icon, iconSrc, color, p
         <CircularProgress
           variant="determinate"
           value={100}
-          size={56}
+          size={48}
           thickness={3}
           sx={{
             top: 0,
@@ -52,14 +46,18 @@ export default function PaymentsAnalytic({ title, total, icon, iconSrc, color, p
         />
       </Stack>
 
-      <Stack spacing={0.5}>
-        <Typography variant="subtitle1">{title}</Typography>
+      <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          {title}
+        </Typography>
 
-        <Box component="span" sx={{ color: 'text.disabled', typography: 'caption' }}>
+        <Box component="span" sx={{ typography: 'subtitle1', fontVariantNumeric: 'tabular-nums' }}>
           {fNumber(total)}
         </Box>
 
-        <Typography variant="caption">{count && `Операций: ${fCurrency(count)}`}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          {count && `Операций: ${fCurrency(count)}`}
+        </Typography>
       </Stack>
     </Stack>
   );

@@ -21,6 +21,7 @@ import { paths } from 'src/routes/paths';
 
 import { useDebounce } from 'src/hooks/use-debounce';
 
+import { pinnedColumns } from 'src/theme/css';
 import { useAuthContext } from 'src/auth/hooks';
 import { useGetBarterOne, exportBarterOneExcel } from 'src/api/barterone';
 import { useGetBarterTwo, exportBarterTwoExcel } from 'src/api/bartertwo';
@@ -257,7 +258,7 @@ export default function BarterListView() {
 
           {canExport && (
             <LoadingButton
-              variant="contained"
+              variant="soft"
               color="primary"
               size="large"
               loading={loadingExcel}
@@ -280,7 +281,7 @@ export default function BarterListView() {
           <Scrollbar>
             {/* ── Бартер 1 ── */}
             {activeTab === 0 && (
-              <Table size="small" sx={{ minWidth: 960 }}>
+              <Table size="small" sx={[{ minWidth: 960 }, pinnedColumns]}>
                 <TableHeadCustom headLabel={TABLE_HEAD_ONE} />
                 <TableBody>
                   {barterones.map((row) => (
@@ -293,7 +294,7 @@ export default function BarterListView() {
 
             {/* ── Бартер 2 ── */}
             {activeTab === 1 && (
-              <Table size="small" sx={{ minWidth: 860 }}>
+              <Table size="small" sx={[{ minWidth: 860 }, pinnedColumns]}>
                 <TableHeadCustom headLabel={TABLE_HEAD_TWO} />
                 <TableBody>
                   {bartertwos.map((row) => (

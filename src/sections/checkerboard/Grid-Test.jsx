@@ -79,6 +79,7 @@ const Grid = ({
         <Stack
           key={idx}
           direction="row"
+          alignItems="flex-start"
           gap={4}
           sx={{
             overflowX: 'auto',

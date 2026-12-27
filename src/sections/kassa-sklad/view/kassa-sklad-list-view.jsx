@@ -44,7 +44,6 @@ import PaymentsNewForm from '../payments-new-form';
 import PaymentsAnalytic from '../payments-analytic';
 import PaymentsTableRow from '../payments-table-row';
 // eslint-disable-next-line import/no-unresolved
-import clickLogo from '../../../../public/logo/Click.png';
 import InvoiceTableToolbar from '../invoice-table-toolbar';
 import PaymentsExcelDialog from '../payments-export-dialog';
 import InvoiceTableFiltersResult from '../invoice-table-filters-result';
@@ -310,7 +309,7 @@ export default function KassaSkladListView() {
                   total={byClickTotal?.payment_amount || 0}
                   count={byClickTotal?.payment_method_count || 0}
                   icon="mdi:bank-outline"
-                  iconSrc={clickLogo}
+                  iconSrc="/logo/Click.png"
                   color={theme.palette.info.main}
                 />
                 <PaymentsAnalytic

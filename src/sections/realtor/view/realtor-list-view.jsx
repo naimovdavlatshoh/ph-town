@@ -8,7 +8,6 @@ import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import { Box, Stack, ButtonBase } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
@@ -64,7 +63,6 @@ export default function RealtorListView() {
 
   const confirm = useBoolean();
 
-  const [loadingExcelFile, setLoadingExcelFile] = useState(false);
   const [filters, setFilters] = useState(defaultFilters);
 
   const { count: realtorContractsCount } = useGetRealtorContracts();
@@ -105,27 +103,14 @@ export default function RealtorListView() {
           action={
             <>
               {['1', '2'].includes(user?.role) && (
-                <Stack
+                <Button
                   onClick={exportToExcel.onTrue}
-                  component={ButtonBase}
-                  loading={loadingExcelFile}
-                  alignItems="center"
-                  width={100}
-                  height={50}
-                  sx={{
-                    // background: false ? '#01a76f33' : '#01a76f',
-                    background: '#01a76f',
-                    py: 1,
-                    px: 1,
-                    borderRadius: 0.5,
-                  }}
-                  direction="row"
+                  variant="soft"
+                  color="primary"
+                  startIcon={<Iconify icon="healthicons:excel-logo" />}
                 >
-                  <Iconify icon="healthicons:excel-logo" sx={{ width: 40, color: '#ffff' }} />
-                  <Box component="span" sx={{ color: '#fff', typography: 'body2' }}>
-                    Скачать
-                  </Box>
-                </Stack>
+                  Скачать Excel
+                </Button>
               )}
             </>
           }

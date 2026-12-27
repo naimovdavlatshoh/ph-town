@@ -137,7 +137,7 @@ export default function UsersListView() {
       field: 'user_name',
       headerName: 'Ф.И.О',
       flex: 1,
-      minWidth: 200,
+      minWidth: 170,
       hideable: false,
       renderCell: (params) => `${params.row.lastname} ${params.row.firstname}`,
     },
@@ -146,7 +146,7 @@ export default function UsersListView() {
       filterable: false,
       field: 'user_role',
       headerName: 'Роль',
-      width: 250,
+      width: 200,
       renderCell: (params) => <RenderCellRole params={params} />,
     },
     {
@@ -154,7 +154,8 @@ export default function UsersListView() {
       filterable: false,
       field: 'email',
       headerName: 'Эл.почта',
-      width: 300,
+      flex: 1,
+      minWidth: 170,
       renderCell: (params) => params.row.email,
     },
     {
@@ -162,7 +163,7 @@ export default function UsersListView() {
       filterable: false,
       field: 'created_at',
       headerName: 'Создан',
-      width: 110,
+      width: 130,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },
     {
@@ -171,7 +172,7 @@ export default function UsersListView() {
       headerName: ' ',
       align: 'right',
       headerAlign: 'right',
-      width: 80,
+      width: 60,
       sortable: false,
       filterable: false,
       disableColumnMenu: true,
@@ -238,10 +239,10 @@ export default function UsersListView() {
 
         <Card
           sx={{
-            height: { xs: 800, md: 2 },
-            flexGrow: { md: 1 },
-            display: { md: 'flex' },
-            flexDirection: { md: 'column' },
+            height: { xs: 800, sm: 2 },
+            flexGrow: { sm: 1 },
+            display: { sm: 'flex' },
+            flexDirection: { sm: 'column' },
           }}
         >
           <DataGrid

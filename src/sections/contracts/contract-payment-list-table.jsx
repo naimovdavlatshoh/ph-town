@@ -7,7 +7,7 @@ import Scrollbar from 'src/components/scrollbar';
 import ContractPaymentListRow from './contract-payment-list-row';
 
 const ContractPaymentListTable = ({ contract }) => (
-  <TableContainer sx={{ overflow: 'unset', mt: 5 }}>
+  <TableContainer sx={{ overflow: 'unset', mt: 3 }}>
     <Scrollbar>
       <Table sx={{ minWidth: 660 }}>
         <TableHead>

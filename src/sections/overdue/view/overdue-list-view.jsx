@@ -9,14 +9,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { convert as convertNumberToWordsRu } from 'number-to-words-ru';
 
 import Card from '@mui/material/Card';
+import { Stack } from '@mui/material';
 import Table from '@mui/material/Table';
+import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import TextField from '@mui/material/TextField';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { Box, Stack, ButtonBase } from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -29,6 +30,7 @@ import { useDebounce } from 'src/hooks/use-debounce';
 import axios, { endpoints } from 'src/utils/axios';
 
 import { _userList } from 'src/_mock';
+import { pinnedColumns } from 'src/theme/css';
 import { useAuthContext } from 'src/auth/hooks';
 import { useGetOverduedays } from 'src/api/contract';
 
@@ -469,26 +471,14 @@ export default function OverdueListView() {
           action={
             <Stack direction="row" gap={1}>
               {['1', '2'].includes(user?.role) && (
-                <Stack
+                <Button
                   onClick={exportToExcel.onTrue}
-                  component={ButtonBase}
-                  // loading={loadingExcelFile}
-                  alignItems="center"
-                  width={100}
-                  height={50}
-                  sx={{
-                    background: '#01a76f',
-                    py: 1,
-                    px: 1,
-                    borderRadius: 1,
-                  }}
-                  direction="row"
+                  variant="soft"
+                  color="primary"
+                  startIcon={<Iconify icon="healthicons:excel-logo" />}
                 >
-                  <Iconify icon="healthicons:excel-logo" sx={{ width: 40, color: '#ffff' }} />
-                  <Box component="span" sx={{ color: '#fff', typography: 'body2' }}>
-                    Скачать
-                  </Box>
-                </Stack>
+                  Скачать Excel
+                </Button>
               )}
 
               {/* {['1', '2', '3'].includes(user?.role) && (
@@ -615,7 +605,7 @@ export default function OverdueListView() {
             />
 
             <Scrollbar>
-              <Table size="medium" sx={{ minWidth: 960 }}>
+              <Table size="medium" sx={[{ minWidth: 960 }, pinnedColumns]}>
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}

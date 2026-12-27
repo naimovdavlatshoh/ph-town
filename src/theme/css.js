@@ -35,6 +35,9 @@ export const menuItem = (theme) => ({
   ...theme.typography.body2,
   padding: theme.spacing(0.75, 1),
   borderRadius: theme.shape.borderRadius * 0.75,
+  '@media (pointer: coarse)': {
+    minHeight: 44,
+  },
   '&:not(:last-of-type)': {
     marginBottom: 4,
   },
@@ -129,6 +132,42 @@ export function textGradient(value) {
     WebkitTextFillColor: 'transparent',
   };
 }
+
+// ----------------------------------------------------------------------
+
+// Закрепляет первую и последнюю колонки таблицы при горизонтальной прокрутке:
+// номер контракта и кнопки действий остаются на экране (планшет, узкое окно).
+// На телефоне закреплена только первая колонка, иначе не останется места для данных.
+export const pinnedColumns = (theme) => {
+  const shadow = alpha(theme.palette.grey[500], 0.32);
+  const hover = `linear-gradient(${theme.palette.action.hover}, ${theme.palette.action.hover})`;
+
+  // Класс, а не tr: в бартер-кассе строка таблицы — ссылка <a>.
+  return {
+    '& .MuiTableRow-root > *:first-of-type': {
+      left: 0,
+      zIndex: 1,
+      position: 'sticky',
+      boxShadow: `6px 0 8px -8px ${shadow}`,
+    },
+    '& tbody > .MuiTableRow-root > *:first-of-type': {
+      backgroundColor: theme.palette.background.paper,
+    },
+    '& tbody > .MuiTableRow-root:hover > *:first-of-type': { backgroundImage: hover },
+    [theme.breakpoints.up('sm')]: {
+      '& .MuiTableRow-root > *:last-of-type': {
+        right: -1, // перекрывает щель при дробной ширине таблицы
+        zIndex: 1,
+        position: 'sticky',
+        boxShadow: `-6px 0 8px -8px ${shadow}`,
+      },
+      '& tbody > .MuiTableRow-root > *:last-of-type': {
+        backgroundColor: theme.palette.background.paper,
+      },
+      '& tbody > .MuiTableRow-root:hover > *:last-of-type': { backgroundImage: hover },
+    },
+  };
+};
 
 // ----------------------------------------------------------------------
 

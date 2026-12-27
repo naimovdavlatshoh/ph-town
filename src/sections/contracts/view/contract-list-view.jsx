@@ -11,11 +11,11 @@ import { convert as convertNumberToWordsRu } from 'number-to-words-ru';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Button from '@mui/material/Button';
+import { Box, Stack } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
-import { Box, Stack, ButtonBase } from '@mui/material';
 import TableContainer from '@mui/material/TableContainer';
 
 import { paths } from 'src/routes/paths';
@@ -28,6 +28,7 @@ import { useDebounce } from 'src/hooks/use-debounce';
 import axios, { endpoints } from 'src/utils/axios';
 
 import { _userList } from 'src/_mock';
+import { pinnedColumns } from 'src/theme/css';
 import { useAuthContext } from 'src/auth/hooks';
 import { useGetContracts, useGetOverduedays, useSearchClientsFromContract } from 'src/api/contract';
 
@@ -550,26 +551,14 @@ export default function ContractListView() {
           action={
             <Stack direction="row" gap={1}>
               {['1', '2'].includes(user?.role) && (
-                <Stack
+                <Button
                   onClick={exportToExcel.onTrue}
-                  component={ButtonBase}
-                  // loading={loadingExcelFile}
-                  alignItems="center"
-                  width={100}
-                  height={50}
-                  sx={{
-                    background: '#01a76f',
-                    py: 1,
-                    px: 1,
-                    borderRadius: 1,
-                  }}
-                  direction="row"
+                  variant="soft"
+                  color="primary"
+                  startIcon={<Iconify icon="healthicons:excel-logo" />}
                 >
-                  <Iconify icon="healthicons:excel-logo" sx={{ width: 40, color: '#ffff' }} />
-                  <Box component="span" sx={{ color: '#fff', typography: 'body2' }}>
-                    Скачать
-                  </Box>
-                </Stack>
+                  Скачать Excel
+                </Button>
               )}
 
               {/* <Button
@@ -639,7 +628,7 @@ export default function ContractListView() {
             />
 
             <Scrollbar>
-              <Table size="medium" sx={{ minWidth: 960 }}>
+              <Table size="medium" sx={[{ minWidth: 960 }, pinnedColumns]}>
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}

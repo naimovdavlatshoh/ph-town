@@ -12,6 +12,8 @@ import TableContainer from '@mui/material/TableContainer';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { pinnedColumns } from 'src/theme/css';
+import { useAuthContext } from 'src/auth/hooks';
 import { useGetRealtors } from 'src/api/realtor';
 
 import Iconify from 'src/components/iconify';
@@ -55,6 +57,8 @@ const defaultFilters = {
 // ----------------------------------------------------------------------
 
 export default function RealtorsListView() {
+  const { user } = useAuthContext();
+
   const categoriesFullScreen = useBoolean();
 
   const [page, setPage] = useState(0);
@@ -76,15 +80,17 @@ export default function RealtorsListView() {
         <CustomBreadcrumbs
           heading="Список риэлторов"
           action={
-            <Stack direction="row" gap={1}>
-              <Button
-                onClick={newRealtor.onTrue}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Новый риэлтор
-              </Button>
-            </Stack>
+            ['1', '2'].includes(`${user?.role}`) && (
+              <Stack direction="row" gap={1}>
+                <Button
+                  onClick={newRealtor.onTrue}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Новый риэлтор
+                </Button>
+              </Stack>
+            )
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -171,7 +177,7 @@ export default function RealtorsListView() {
             />
 
             <Scrollbar>
-              <Table size="small" sx={{ minWidth: 800 }}>
+              <Table size="small" sx={[{ minWidth: 800 }, pinnedColumns]}>
                 <TableHeadCustom headLabel={TABLE_HEAD} />
 
                 <TableBody>

@@ -6,16 +6,15 @@ import { isEqual, isSameDay } from 'date-fns';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { convert as convertNumberToWordsRu } from 'number-to-words-ru';
 
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import { useTheme } from '@mui/material/styles';
-import { Box, ButtonBase } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -28,6 +27,7 @@ import { isAfter } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
 import { _invoices } from 'src/_mock';
+import { pinnedColumns } from 'src/theme/css';
 import { useAuthContext } from 'src/auth/hooks';
 import { useGetPayments } from 'src/api/payments';
 
@@ -48,7 +48,6 @@ import PaymentsNewForm from '../payments-new-form';
 import PaymentsAnalytic from '../payments-analytic';
 import PaymentsTableRow from '../payments-table-row';
 // eslint-disable-next-line import/no-unresolved
-import clickLogo from '../../../../public/logo/Click.png';
 import InvoiceTableToolbar from '../invoice-table-toolbar';
 import ContractCashReceipt from '../contract-cash-receipt';
 import PaymentsExcelDialog from '../payments-export-dialog';
@@ -60,12 +59,12 @@ const TABLE_HEAD = [
   { id: 'invoice_number', label: 'Инвойс' },
   { id: 'contractNumber', label: 'Договор' },
   { id: 'client', label: 'Клиент' },
-  { id: 'comment', label: 'Коммент' },
-  { id: 'payment_amount', label: 'Сумма (UZS)' },
-  { id: 'real_payment_amount_uzs', label: 'В кассу (UZS)' },
-  { id: 'payment_amount_usd', label: 'Сумма (USD)' },
-  { id: 'contract_exchange_rate', label: 'Курс контракта' },
-  { id: 'payment_exchange_rate', label: 'Курс оплаты' },
+  { id: 'comment', label: 'Коммент', align: 'center' },
+  { id: 'payment_amount', label: 'Сумма (UZS)', align: 'right' },
+  { id: 'real_payment_amount_uzs', label: 'В кассу (UZS)', align: 'right' },
+  { id: 'payment_amount_usd', label: 'Сумма (USD)', align: 'right' },
+  { id: 'contract_exchange_rate', label: 'Курс контракта', align: 'right' },
+  { id: 'payment_exchange_rate', label: 'Курс оплаты', align: 'right' },
   { id: 'payMethod', label: 'Метод оплаты' },
   { id: 'operator', label: 'Оператор', align: 'center' },
   { id: 'createDate', label: 'Дата оплаты' },
@@ -368,27 +367,15 @@ export default function PaymentsListView() {
           ]}
           action={
             <Stack direction="row" gap={1}>
-              {['1'].includes(user?.role) && (
-                <Stack
+              {['1', '2'].includes(user?.role) && (
+                <Button
                   onClick={exportToExcel.onTrue}
-                  component={ButtonBase}
-                  // loading={loadingExcelFile}
-                  alignItems="center"
-                  width={100}
-                  height={50}
-                  sx={{
-                    background: '#01a76f',
-                    py: 1,
-                    px: 1,
-                    borderRadius: 1,
-                  }}
-                  direction="row"
+                  variant="soft"
+                  color="primary"
+                  startIcon={<Iconify icon="healthicons:excel-logo" />}
                 >
-                  <Iconify icon="healthicons:excel-logo" sx={{ width: 40, color: '#ffff' }} />
-                  <Box component="span" sx={{ color: '#fff', typography: 'body2' }}>
-                    Скачать
-                  </Box>
-                </Stack>
+                  Скачать Excel
+                </Button>
               )}
 
               <Button
@@ -410,53 +397,54 @@ export default function PaymentsListView() {
               mb: { xs: 3, md: 5 },
             }}
           >
-            <Scrollbar>
-              <Stack
-                direction="row"
-                divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
-                sx={{ py: 2 }}
-              >
-                <PaymentsAnalytic
-                  title={renderFilterDay(filters.startDate, filters.endDate)}
-                  total={Number(byAllTotal) || 0}
-                  count={Number(byAllCount) || 0}
-                  icon="pixelarticons:calendar-tomorrow"
-                  color={theme.palette.text.secondary}
-                />
-                <PaymentsAnalytic
-                  title="Наличные"
-                  total={Number(byPaidTotal?.payment_amount) || 0}
-                  count={Number(byPaidTotal?.payment_method_count) || 0}
-                  icon="iconoir:hand-cash"
-                  color={theme.palette.error.main}
-                />
+            <Box
+              sx={{
+                p: 2.5,
+                gap: 2,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              }}
+            >
+              <PaymentsAnalytic
+                title={renderFilterDay(filters.startDate, filters.endDate)}
+                total={Number(byAllTotal) || 0}
+                count={Number(byAllCount) || 0}
+                icon="pixelarticons:calendar-tomorrow"
+                color={theme.palette.text.secondary}
+              />
+              <PaymentsAnalytic
+                title="Наличные"
+                total={Number(byPaidTotal?.payment_amount) || 0}
+                count={Number(byPaidTotal?.payment_method_count) || 0}
+                icon="iconoir:hand-cash"
+                color={theme.palette.error.main}
+              />
 
-                <PaymentsAnalytic
-                  title="Терминал"
-                  total={Number(byTerminalTotal?.payment_amount) || 0}
-                  count={Number(byTerminalTotal?.payment_method_count) || 0}
-                  icon="solar:cash-out-outline"
-                  color={theme.palette.success.main}
-                />
+              <PaymentsAnalytic
+                title="Терминал"
+                total={Number(byTerminalTotal?.payment_amount) || 0}
+                count={Number(byTerminalTotal?.payment_method_count) || 0}
+                icon="solar:cash-out-outline"
+                color={theme.palette.success.main}
+              />
 
-                <PaymentsAnalytic
-                  title="Click"
-                  total={Number(byClickTotal?.payment_amount) || 0}
-                  count={Number(byClickTotal?.payment_method_count) || 0}
-                  icon="mdi:bank-outline"
-                  iconSrc={clickLogo}
-                  color={theme.palette.info.main}
-                />
-                <PaymentsAnalytic
-                  title="Банк"
-                  total={Number(byP2PTotal?.payment_amount) || 0}
-                  count={Number(byP2PTotal?.payment_method_count) || 0}
-                  price={getTotalAmount('pending')}
-                  icon="solar:card-transfer-broken"
-                  color={theme.palette.warning.main}
-                />
-              </Stack>
-            </Scrollbar>
+              <PaymentsAnalytic
+                title="Click"
+                total={Number(byClickTotal?.payment_amount) || 0}
+                count={Number(byClickTotal?.payment_method_count) || 0}
+                icon="mdi:bank-outline"
+                iconSrc="/logo/Click.png"
+                color={theme.palette.info.main}
+              />
+              <PaymentsAnalytic
+                title="Банк"
+                total={Number(byP2PTotal?.payment_amount) || 0}
+                count={Number(byP2PTotal?.payment_method_count) || 0}
+                price={getTotalAmount('pending')}
+                icon="solar:card-transfer-broken"
+                color={theme.palette.warning.main}
+              />
+            </Box>
           </Card>
         )}
         <Card>
@@ -539,7 +527,11 @@ export default function PaymentsListView() {
             />
 
             <Scrollbar>
-              <Table size="small" sx={{ minWidth: 1200 }} aria-label="a dense table">
+              <Table
+                size="small"
+                sx={[{ minWidth: 1200 }, pinnedColumns]}
+                aria-label="a dense table"
+              >
                 <TableHeadCustom headLabel={TABLE_HEAD} />
 
                 <TableBody>

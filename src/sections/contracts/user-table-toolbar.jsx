@@ -10,6 +10,8 @@ import FormControl from '@mui/material/FormControl';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { useAuthContext } from 'src/auth/hooks';
+
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
@@ -55,6 +57,8 @@ const CASH_TYPE_OPTIONS = [
 // ----------------------------------------------------------------------
 
 export default function UserTableToolbar({ filters, onFilters }) {
+  const { user } = useAuthContext();
+
   const handleFilterClient = useCallback(
     (event) => {
       onFilters('client', event.target.value);
@@ -72,10 +76,10 @@ export default function UserTableToolbar({ filters, onFilters }) {
   return (
     <Stack
       spacing={2}
-      direction={{ xs: 'column', md: 'row' }}
+      direction={{ xs: 'column', sm: 'row' }}
       flexWrap="wrap"
       useFlexGap
-      alignItems={{ xs: 'stretch', md: 'center' }}
+      alignItems={{ xs: 'stretch', sm: 'center' }}
       sx={{ p: 2.5 }}
     >
       <FilterSelect
@@ -120,19 +124,22 @@ export default function UserTableToolbar({ filters, onFilters }) {
         options={CASH_TYPE_OPTIONS}
       />
 
-      <TextField
-        value={filters.client}
-        onChange={handleFilterClient}
-        placeholder="Поиск по клиенту..."
-        sx={{ flexGrow: 1, width: { xs: 1, md: 'auto' }, minWidth: { md: 220 } }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-            </InputAdornment>
-          ),
-        }}
-      />
+      {/* Поиск по клиенту бэкенд разрешает только ролям 1 и 2. */}
+      {['1', '2'].includes(`${user?.role}`) && (
+        <TextField
+          value={filters.client}
+          onChange={handleFilterClient}
+          placeholder="Поиск по клиенту..."
+          sx={{ flexGrow: 1, width: { xs: 1, xl: 'auto' }, minWidth: { xl: 220 } }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+              </InputAdornment>
+            ),
+          }}
+        />
+      )}
     </Stack>
   );
 }
@@ -146,7 +153,13 @@ UserTableToolbar.propTypes = {
 
 function FilterSelect({ label, value, onChange, options }) {
   return (
-    <FormControl sx={{ flexShrink: 0, width: { xs: 1, md: 180 } }}>
+    // Планшет: 3 фильтра в ряд, ландшафт и ноутбук: все 6 в ряд.
+    <FormControl
+      sx={{
+        flexShrink: 0,
+        width: { xs: 1, sm: 'calc((100% - 32px) / 3)', md: 'calc((100% - 80px) / 6)', xl: 180 },
+      }}
+    >
       <InputLabel shrink>{label}</InputLabel>
 
       <Select
