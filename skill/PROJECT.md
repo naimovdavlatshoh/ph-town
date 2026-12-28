@@ -18,7 +18,7 @@
 - **Оплаты (payments) и просрочки (overdue)** — график платежей, приём оплат, контроль
   просроченных.
 - **Бартер (barter / bartercontracts)** — сделки по бартеру.
-- **Склад (warehouse), касса (kassa-bank / kassa-sklad)** — материалы и финансы.
+- **Касса (kassa-bank), материалы (product2)** — финансы и материалы.
 - **Риелторы (realtor), клиенты (client / contragents)** — участники сделок.
 
 UI полностью на **русском языке**. Валюты — USD и SUM (узб. сум).
@@ -32,7 +32,7 @@ UI полностью на **русском языке**. Валюты — USD �
   Emotion.
 - **SWR** для данных, **axios** для запросов.
 - **react-router v6**, **react-hook-form + yup** для форм.
-- Генерация документов: `easy-template-x`, `docxtemplater`, `docx-preview`, `pdf-lib`.
+- Генерация документов: `easy-template-x`, `docx-preview`, `pdf-lib`.
 - Иконки: `@iconify/react` (в основном набор `solar:*`), обёртка `src/components/iconify`.
 - Линт: ESLint (airbnb + prettier). Проверять изменения: `npx eslint <файлы>`.
 - Запуск: `npm run dev` (vite), сборка `npm run build`.
@@ -113,6 +113,36 @@ UI полностью на **русском языке**. Валюты — USD �
 
 > Обновлять при каждом значимом изменении: коротко **что** и **почему**, ссылки на файлы.
 > Новые записи — сверху.
+
+### 2026-12-28 — Удалён раздел «Склад»
+- Убраны `sections/warehouse`, `pages/dashboard/warehouse`, `api/warehouse.js`, роуты `/dashboard/warehouse/*`, пути, иконка,
+  закомментированный пункт меню, адреса `endpoints.warehouse` и `payment.payKassaSklad`, `useSearchMaterials` (`api/materials.js`).
+- «Касса-Банк» больше не запрашивает `warehouselist` и `expenditurelist`: ответы нигде не показывались.
+- Роли `4` «Менеджер склада» и `6` «Оператор склада» больше нельзя выдать (`users-new-form.jsx`). При правке они видны только
+  тому, у кого уже есть, а в списке пользователей названия остались: такие люди могут быть в базе.
+- **Осталось намеренно:** раздел материалов `product2` и `api/materials.js`.
+
+### 2026-12-28 — Удалён раздел «Касса-Склад»
+- Убраны `sections/kassa-sklad`, `pages/dashboard/kassa-sklad`, роут `/dashboard/kassa-sklad`, путь, закомментированный пункт меню,
+  `useGetKassaSklad` (`api/payments.js`, `api/bartercontracts.js`) и его адреса в `utils/axios.js`.
+- Убрано то, чем пользовался только этот раздел: `useGetArrivalDetail`, `useSearchInvoice` (`api/warehouse.js`), а также копии окна
+  Excel этого раздела в `realtor` и `kassa-bank`: они не открывались ни одной кнопкой.
+
+### 2026-12-28 — Удалены неиспользуемые библиотеки
+- Убраны 13 пакетов без единого импорта: `npm`, `i`, `@ree_n/jsdocxtohtml`, `react-doc-viewer`, `@cyntler/react-doc-viewer`,
+  `docx-templates`, `docxtemplater`, `docxtemplater-image-module-free`, `image-size`, `jszip`, `jszip-utils`, `xlsx-renderer`, `uuid`.
+- `npm audit fix` без `--force`: вложенные пакеты обновлены в пределах версий из `package.json`. Уязвимостей по `npm audit`: 150 → 30.
+- Остаток закрывается только переходом на новые крупные версии (`vite`, `firebase`, `react-pdf`, `react-router`, `easy-template-x`,
+  `query-string`, `i18next`) или исправления нет (`xlsx`). Код `src` не менялся.
+
+### 2026-12-27 — Обновление библиотек (уязвимости)
+- `axios` 1.6.2 → 1.22.0, `react-router`/`react-router-dom` 6.20.1 → 6.30.6, `vite` 5.0.7 → 5.4.21,
+  `lodash` 4.17.21 → 4.18.1, `moment` 2.30.1 → 2.31.0, `react-pdf` 7.7.0 → 7.7.3. Код `src` не менялся.
+- **Два lock-файла:** `npm install` обновляет и `package-lock.json`, и `yarn.lock` — коммитить оба.
+- **`npm run dev:host` не запускать:** критическая уязвимость `vite` для dev-сервера, открытого в сеть,
+  закрыта только с 6.4.6.
+- **`xlsx`:** исправления в npm нет; файлы от пользователей через неё не читать (сейчас читается только свой `check.xls`).
+- **Логотип Click:** файлы из `public` указывать адресом (`/logo/Click.png`), а не через `import`.
 
 ### 2026-12-25 — Права ролей по таблице новой версии API
 **Зачем:** в новой версии бэкенда (`api-ph-town-slim`) у ролей разные права, запрещённое действие отвечает 403.

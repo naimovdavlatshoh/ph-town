@@ -36,7 +36,6 @@ import {
 
 import AddContractNewForm from '../add-contract-new-form';
 // eslint-disable-next-line import/no-unresolved
-import PaymentsExcelDialog from '../payments-export-dialog';
 import RealtorContractsTableRow from '../realtor-contracts-table-row';
 
 // ----------------------------------------------------------------------
@@ -81,7 +80,6 @@ export default function RealtorContractsListView() {
 
   const router = useRouter();
 
-  const exportToExcel = useBoolean();
   const confirm = useBoolean();
   const addContract = useBoolean();
 
@@ -268,8 +266,6 @@ export default function RealtorContractsListView() {
       </Container>
 
       <AddContractNewForm open={addContract.value} onClose={addContract.onFalse} create={create} />
-
-      <PaymentsExcelDialog open={exportToExcel.value} onClose={exportToExcel.onFalse} />
     </>
   );
 }

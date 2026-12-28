@@ -30,7 +30,6 @@ import {
 import RealtorNewForm from '../realtor-new-form';
 import RealtorTableRow from '../realtor-table-row';
 // eslint-disable-next-line import/no-unresolved
-import PaymentsExcelDialog from '../payments-export-dialog';
 
 // ----------------------------------------------------------------------
 
@@ -65,7 +64,6 @@ export default function RealtorsListView() {
 
   const settings = useSettingsContext();
 
-  const exportToExcel = useBoolean();
   const confirm = useBoolean();
 
   const newRealtor = useBoolean();
@@ -205,8 +203,6 @@ export default function RealtorsListView() {
       </Container>
 
       <RealtorNewForm open={newRealtor.value} onClose={newRealtor.onFalse} create={create} />
-
-      <PaymentsExcelDialog open={exportToExcel.value} onClose={exportToExcel.onFalse} />
     </>
   );
 }

@@ -78,16 +78,8 @@ const PaymentsListPage = lazy(() => import('src/pages/dashboard/payments/list'))
 const PaymentsCreatePage = lazy(() => import('src/pages/dashboard/payments/new'));
 const PaymentsEditPage = lazy(() => import('src/pages/dashboard/payments/edit'));
 
-const KassaSklad = lazy(() => import('src/pages/dashboard/kassa-sklad/list'));
-
 // BANK
 const BankPage = lazy(() => import('src/pages/dashboard/bank/list'));
-
-// WAREHOUSE
-const WarehouseListPage = lazy(() => import('src/pages/dashboard/warehouse/list'));
-const ArrivalCreatePage = lazy(() => import('src/pages/dashboard/warehouse/new'));
-const ArrivalEditPage = lazy(() => import('src/pages/dashboard/warehouse/edit'));
-const ArrivalDetailsPage = lazy(() => import('src/pages/dashboard/warehouse/details'));
 
 // PRODUCT
 const ProductDetailsPage = lazy(() => import('src/pages/dashboard/product/details'));
@@ -418,20 +410,6 @@ export const dashboardRoutes = [
       },
 
       {
-        path: 'kassa-sklad/:page?',
-        children: [
-          {
-            element: (
-              <RoleBasedGuard hasContent roles={['1', '4', '5']}>
-                <KassaSklad />
-              </RoleBasedGuard>
-            ),
-            index: true,
-          },
-        ],
-      },
-
-      {
         path: 'bank/:page?',
         children: [
           {
@@ -445,52 +423,6 @@ export const dashboardRoutes = [
         ],
       },
 
-      {
-        path: 'warehouse',
-        children: [
-          {
-            element: (
-              <RoleBasedGuard hasContent roles={['1', '4', '5', '6']}>
-                <WarehouseListPage />
-              </RoleBasedGuard>
-            ),
-            index: true,
-          },
-          {
-            path: 'new',
-            element: (
-              <RoleBasedGuard hasContent roles={['1', '4', '5', '6']}>
-                <ArrivalCreatePage />
-              </RoleBasedGuard>
-            ),
-          },
-          {
-            path: 'new/:id',
-            element: (
-              <RoleBasedGuard hasContent roles={['1', '4', '5', '6']}>
-                <ArrivalCreatePage />
-              </RoleBasedGuard>
-            ),
-          },
-          {
-            path: ':id/edit',
-            element: (
-              <RoleBasedGuard hasContent roles={['1', '4', '5', '6']}>
-                {' '}
-                <ArrivalEditPage />{' '}
-              </RoleBasedGuard>
-            ),
-          },
-          {
-            path: ':id',
-            element: (
-              <RoleBasedGuard hasContent roles={['1', '4', '5', '6']}>
-                <ArrivalDetailsPage />{' '}
-              </RoleBasedGuard>
-            ),
-          },
-        ],
-      },
       {
         path: 'users',
         children: [

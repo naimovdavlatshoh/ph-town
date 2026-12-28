@@ -43,7 +43,6 @@ import PaymentsNewForm from '../payments-new-form';
 import PaymentsAnalytic from '../payments-analytic';
 // eslint-disable-next-line import/no-unresolved
 import InvoiceTableToolbar from '../invoice-table-toolbar';
-import PaymentsExcelDialog from '../payments-export-dialog';
 import InvoiceTableFiltersResult from '../invoice-table-filters-result';
 import PaymentsExpenditureTableRow from '../payments-expenditure-table-row';
 import KassaBankCategoriesFullscreen from '../kassa-bank-categories-fullscreen';
@@ -92,7 +91,6 @@ export default function KassaBankExpenditureListView() {
 
   const router = useRouter();
 
-  const exportToExcel = useBoolean();
   const confirm = useBoolean();
 
   const newPayment = useBoolean();
@@ -470,8 +468,6 @@ export default function KassaBankExpenditureListView() {
         balanceClick={balanceClick}
         // balance={user?.role === '1' ? balanceClick : balanceCash}
       />
-
-      <PaymentsExcelDialog open={exportToExcel.value} onClose={exportToExcel.onFalse} />
     </>
   );
 }

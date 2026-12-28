@@ -29,14 +29,6 @@ import RealtorContractsExcelDialog from 'src/sections/realtor/realtor-contracts-
 import RealtorsListView from './realtors-list-view';
 import RealtorContractsListView from './realtor-contracts-list-view';
 
-// import ArrivalTableRow from '../arrival-table-row';
-// import WarehouseNewForm from '../warehouse-new-form';
-// import WarehouseTableRow from '../warehouse-table-row';
-// import ArrivalExcelDialog from '../arrival-export-dialog';
-// import ExpenditureTableRow from '../expenditure-table-row';
-// import ExpenditureExcelDialog from '../expenditure-export.dialog';
-// import WarehouseTableFiltersResult from '../warehouse-table-filters-result';
-
 // ----------------------------------------------------------------------
 
 const TABS_TYPE_OPTIONS = [
@@ -192,17 +184,6 @@ export default function RealtorListView() {
             onFilters={handleFilters}
             contractTypeOptions={TYPES_OPTIONS}
           /> */}
-          {/* {canReset && (
-            <WarehouseTableFiltersResult
-              filters={filters}
-              onFilters={handleFilters}
-              //
-              onResetFilters={handleResetFilters}
-              //
-              results={arrivals.length}
-              sx={{ p: 2.5, pt: 0 }}
-            />
-          )} */}
           {filters.status.value === '1' && <RealtorsListView />}
           {filters.status.value === '2' && <RealtorContractsListView />}
         </Card>
@@ -231,25 +212,6 @@ export default function RealtorListView() {
           </Button>
         }
       />
-      {/* <WarehouseNewForm
-        open={openNew.value}
-        onClose={openNew.onFalse}
-        onCreate={createArrival}
-        onCreate2={createExpenditure}
-      />
-      {filters?.status?.value === '2' ? (
-        <ExpenditureExcelDialog
-          exportType={filters.status}
-          open={exportToExcel.value}
-          onClose={exportToExcel.onFalse}
-        />
-      ) : (
-        <ArrivalExcelDialog
-          exportType={filters.status}
-          open={exportToExcel.value}
-          onClose={exportToExcel.onFalse}
-        />
-      )} */}
     </>
   );
 }

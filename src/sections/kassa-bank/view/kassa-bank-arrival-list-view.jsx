@@ -38,7 +38,6 @@ import {
 
 import ArrivalNewForm from '../arrival-new-form';
 // eslint-disable-next-line import/no-unresolved
-import PaymentsExcelDialog from '../payments-export-dialog';
 import PaymentsArrivalTableRow from '../payments-arrival-table-row';
 import KassaBankCategoriesFullscreen from '../kassa-bank-categories-fullscreen';
 
@@ -80,7 +79,6 @@ export default function KassaBankArrivalListView() {
 
   const router = useRouter();
 
-  const exportToExcel = useBoolean();
   const confirm = useBoolean();
 
   const newPayment = useBoolean();
@@ -346,8 +344,6 @@ export default function KassaBankArrivalListView() {
       )}
 
       <ArrivalNewForm open={newPayment.value} onClose={newPayment.onFalse} pay={pay} />
-
-      <PaymentsExcelDialog open={exportToExcel.value} onClose={exportToExcel.onFalse} />
     </>
   );
 }

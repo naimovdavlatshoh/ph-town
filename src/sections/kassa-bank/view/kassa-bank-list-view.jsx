@@ -19,7 +19,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _userList } from 'src/_mock';
 import { useAuthContext } from 'src/auth/hooks';
-import { useGetWarehouse, useGetExpenditure } from 'src/api/warehouse';
 import { useGetKassaBankArrival, useGetKassaBankExpenditure } from 'src/api/payments';
 
 import Label from 'src/components/label';
@@ -34,14 +33,6 @@ import ContractsBankExcelDialog from 'src/sections/contracts/contracts-bank-expo
 
 import KassaBankArrivalListView from './kassa-bank-arrival-list-view';
 import KassaBankExpenditureListView from './kassa-bank-expenditure-list-view';
-
-// import ArrivalTableRow from '../arrival-table-row';
-// import WarehouseNewForm from '../warehouse-new-form';
-// import WarehouseTableRow from '../warehouse-table-row';
-// import ArrivalExcelDialog from '../arrival-export-dialog';
-// import ExpenditureTableRow from '../expenditure-table-row';
-// import ExpenditureExcelDialog from '../expenditure-export.dialog';
-// import WarehouseTableFiltersResult from '../warehouse-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -60,10 +51,7 @@ const defaultFilters = {
 export default function KassaBankListView() {
   const { user } = useAuthContext();
   const navigate = useNavigate();
-  const [pageWarehouse, setPageWarehouse] = useState(0);
   const [pageArrival, setPageArrival] = useState(0);
-
-  const [pageExpenditure, setPageExpenditure] = useState(0);
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -89,13 +77,6 @@ export default function KassaBankListView() {
 
   const { count: expenditureCount } = useGetKassaBankExpenditure();
   const { count: arrivalCount } = useGetKassaBankArrival();
-  const {
-    create: createExpenditure,
-    expenditures,
-    expendituresEmpty,
-    count: expendituresCount,
-  } = useGetExpenditure(pageExpenditure + 1);
-  const { warehouse, warehouseEmpty, count: warehouseCount } = useGetWarehouse(pageWarehouse + 1);
 
   const denseHeight = table.dense ? 56 : 56 + 20;
 
@@ -249,17 +230,6 @@ export default function KassaBankListView() {
             onFilters={handleFilters}
             contractTypeOptions={TYPES_OPTIONS}
           /> */}
-          {/* {canReset && (
-            <WarehouseTableFiltersResult
-              filters={filters}
-              onFilters={handleFilters}
-              //
-              onResetFilters={handleResetFilters}
-              //
-              results={arrivals.length}
-              sx={{ p: 2.5, pt: 0 }}
-            />
-          )} */}
           {filters.status.value === '1' && <KassaBankArrivalListView />}
           {filters.status.value === '2' && <KassaBankExpenditureListView />}
         </Card>
@@ -288,25 +258,6 @@ export default function KassaBankListView() {
           </Button>
         }
       />
-      {/* <WarehouseNewForm
-        open={openNew.value}
-        onClose={openNew.onFalse}
-        onCreate={createArrival}
-        onCreate2={createExpenditure}
-      />
-      {filters?.status?.value === '2' ? (
-        <ExpenditureExcelDialog
-          exportType={filters.status}
-          open={exportToExcel.value}
-          onClose={exportToExcel.onFalse}
-        />
-      ) : (
-        <ArrivalExcelDialog
-          exportType={filters.status}
-          open={exportToExcel.value}
-          onClose={exportToExcel.onFalse}
-        />
-      )} */}
     </>
   );
 }

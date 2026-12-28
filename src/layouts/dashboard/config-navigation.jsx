@@ -36,7 +36,6 @@ const ICONS = {
   expense: icon('ic_expense'),
   investment: icon('ic_investment'),
   bank: icon('ic_bank'),
-  warehouse: icon('ic_warehouse'),
   users: icon('ic_users'),
   helmet: icon('ic_helmet'),
   booking: icon('ic_booking'),
@@ -410,22 +409,10 @@ export function useNavData() {
           //   roles: ['1', '7'],
           // },
           // {
-          //   title: t('Касса-Склад'),
-          //   path: paths.dashboard.payments.kassaSklad,
-          //   icon: ICONS.investment,
-          //   roles: ['1', '2', '4', '5'],
-          // },
-          // {
           //   title: t('Банк'),
           //   path: paths.dashboard.bank.root,
           //   icon: ICONS.banking,
           //   roles: ['1', '2'],
-          // },
-          // {
-          //   title: t('Склад'),
-          //   path: paths.dashboard.warehouse.root,
-          //   icon: ICONS.warehouse,
-          //   roles: ['1', '2', '4', '5', '6'],
           // },
           {
             title: t('Пользователи'),

@@ -129,19 +129,12 @@ export const paths = {
     },
     payments: {
       root: `${ROOTS.DASHBOARD}/payments`,
-      kassaSklad: `${ROOTS.DASHBOARD}/kassa-sklad`,
       new: `${ROOTS.DASHBOARD}/payments/new`,
       edit: (id) => `${ROOTS.DASHBOARD}/payments/${id}/edit`,
       details: (id) => `${ROOTS.DASHBOARD}/payments/${id}`,
     },
     bank: {
       root: `${ROOTS.DASHBOARD}/bank`,
-    },
-    warehouse: {
-      root: `${ROOTS.DASHBOARD}/warehouse`,
-      new: `${ROOTS.DASHBOARD}/warehouse/new`,
-      edit: (id) => `${ROOTS.DASHBOARD}/warehouse/${id}/edit`,
-      details: (id) => `${ROOTS.DASHBOARD}/warehouse/${id}`,
     },
     users: {
       root: `${ROOTS.DASHBOARD}/users`,

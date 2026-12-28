@@ -132,29 +132,3 @@ export function useGetProduct(productId) {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
-
-export function useSearchMaterials(query) {
-  const URL = query
-    ? [endpoints.material.search, { method: 'post', data: { keyword: query } }]
-    : '';
-
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, {
-    keepPreviousData: true,
-    revalidateOnFocus: false,
-  });
-
-  const memoizedValue = useMemo(
-    () => ({
-      searchResults: data || [],
-      searchLoading: isLoading,
-      searchError: error,
-      searchValidating: isValidating,
-      searchEmpty: !isLoading && !data?.length,
-    }),
-    [data, error, isLoading, isValidating]
-  );
-
-  return memoizedValue;
-}

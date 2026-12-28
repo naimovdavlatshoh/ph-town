@@ -36,20 +36,24 @@ const USER_ROLE = [
     label: 'Оператор отдела продаж',
   },
   {
-    role: 4,
-    label: 'Менеджер склада',
-  },
-  {
     role: 5,
     label: 'Менеджер кассы',
   },
   {
-    role: 6,
-    label: 'Оператор склада',
-  },
-  {
     role: 7,
     label: 'Оператор банка',
+  },
+];
+
+// Раздел «Склад» удалён: эти роли не выдаются, но видны при правке тех, у кого они уже есть
+const OLD_WAREHOUSE_ROLE = [
+  {
+    role: 4,
+    label: 'Менеджер склада',
+  },
+  {
+    role: 6,
+    label: 'Оператор склада',
   },
 ];
 
@@ -58,6 +62,11 @@ export default function UsersNewForm({ open, onClose, onCreate, onUpdate, curren
   const { enqueueSnackbar } = useSnackbar();
 
   const password = useBoolean();
+
+  const roleOptions = [
+    ...USER_ROLE,
+    ...OLD_WAREHOUSE_ROLE.filter((item) => `${item.role}` === `${currentUser?.role}`),
+  ];
 
   const NewUserSchema = Yup.object().shape({
     firstname: Yup.string().required('Поле обязательное'),
@@ -174,8 +183,8 @@ export default function UsersNewForm({ open, onClose, onCreate, onUpdate, curren
                 }}
               />
 
-              <RHFSelect name="role" label="Роль" placeholder="Выберите роль" options={USER_ROLE}>
-                {USER_ROLE.map((role) => (
+              <RHFSelect name="role" label="Роль" placeholder="Выберите роль" options={roleOptions}>
+                {roleOptions.map((role) => (
                   <MenuItem key={role?.role} value={role?.role}>
                     {role?.label}
                   </MenuItem>
